@@ -1,0 +1,26 @@
+# Copy to backup.conf and edit. Never put passwords here:
+# database access comes from ~/.my.cnf, cloud access from `rclone config`.
+
+# rclone remote and folder, as created with `rclone config`
+RCLONE_REMOTE="offsite:server-backups"
+
+# Space-separated paths to archive
+SOURCE_PATHS="/var/www /etc/nginx /etc/php"
+
+# Space-separated database names (leave empty to skip)
+DATABASES="wordpress"
+
+# Optional: file with tar --exclude patterns (one per line)
+EXCLUDE_FILE="/opt/rclone-offsite-backup/exclude.txt"
+
+# Keep remote copies for this many days
+KEEP_DAYS=14
+
+# Optional: limit upload speed during business hours, e.g. "08:00,2M 23:00,off"
+BWLIMIT=""
+
+# Optional: encrypt archives to this GPG public key (email or key ID)
+GPG_RECIPIENT=""
+
+WORK_DIR="/var/backups/rclone-work"
+LOG_FILE="/var/log/rclone-backup.log"
